@@ -64,7 +64,7 @@
 .bds-about .founder .body{padding:22px 26px 26px}
 .bds-about .founder ul{margin:0 0 16px;padding-left:20px;color:var(--muted);font-size:15px}
 .bds-about .founder li{margin-bottom:6px}
-.bds-about .tags{display:flex;flex-wrap:wrap;gap:8px}
+.bds-about .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .bds-about .tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--bg-soft);color:var(--navy);border:1px solid #DCE3F2}
 
 /* Timeline */
@@ -118,13 +118,15 @@
 .bds-about .s-card li em{font-style:normal;color:var(--navy);font-weight:600;min-width:52px;flex-shrink:0}
 
 /* Speakers */
-.bds-about .speakers{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.bds-about .sp{background:#fff;border:1px solid var(--line);border-radius:6px;padding:24px 18px 20px;text-align:center;box-shadow:0 12px 15px rgba(140,152,164,.1);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.bds-about .speakers{display:grid;grid-template-columns:repeat(4,1fr);column-gap:22px;row-gap:22px}
+.bds-about .sp{background:#fff;border:1px solid var(--line);border-radius:6px;padding:24px 18px 20px;text-align:center;box-shadow:0 12px 15px rgba(140,152,164,.1);transition:transform .2s,box-shadow .2s;display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-content:start}
+.bds-about .sp>img{grid-row:1}.bds-about .sp>h4{grid-row:2}.bds-about .sp>.title{grid-row:3}.bds-about .sp>p{grid-row:4}.bds-about .sp>.session{grid-row:5;align-self:start}
+.bds-about .sp.founder-sp{border-top:3px solid var(--gold)}
 .bds-about .sp:hover{transform:translateY(-4px);box-shadow:0 16px 24px rgba(33,68,142,.14)}
 .bds-about .sp img{width:84px;height:84px;border-radius:50%;object-fit:cover;margin:0 auto 12px;border:3px solid #E3E9F6;background:var(--bg-soft)}
 .bds-about .sp h4{margin:0;font-size:17px;color:var(--navy-deep)}
-.bds-about .sp .title{font-size:13px;color:var(--navy);font-weight:600;margin:2px 0 10px;min-height:20px}
-.bds-about .sp p{margin:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.65;text-align:left;flex:1}
+.bds-about .sp .title{font-size:13px;color:var(--navy);font-weight:600;margin:2px 0 10px;align-self:start}
+.bds-about .sp p{margin:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.65;text-align:left;align-self:start}
 .bds-about .sp .session{font-size:12.5px;color:var(--soft);border-top:1px dashed var(--line);padding-top:10px;text-align:left}
 .bds-about .sp h4 a{color:inherit}
 .bds-about .sp h4 a:hover{color:var(--navy)}
@@ -145,6 +147,43 @@
 .bds-about .join-link{display:inline-block;margin-top:18px;padding:10px 22px;border-radius:8px;background:var(--navy);color:#fff!important;font-weight:600;font-size:15px;transition:opacity .15s}
 .bds-about .join-link:hover{opacity:.88}
 
+/* Site header (同首頁) */
+.bds-about .site-hd{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #EDF0F5}
+.bds-about .hd-in{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 32px 0 40px;max-width:1440px;margin:0 auto}
+.bds-about .hd-logo{display:flex;align-items:center;flex-shrink:0}
+.bds-about .hd-logo img{height:47px;width:auto}
+.bds-about .hd-nav{display:flex;align-items:center;gap:4px}
+.bds-about .nv-link{display:inline-flex;align-items:center;gap:2px;padding:8px 9px;font-size:16px;font-weight:500;color:#565B66;white-space:nowrap;cursor:pointer;border-radius:6px;transition:color .15s}
+.bds-about .nv-link:hover,.bds-about .nv-link.on{color:var(--navy)}
+.bds-about .nv-link.on{font-weight:600}
+.bds-about .nv-link svg{width:16px;height:16px}
+.bds-about .nv-dd{position:relative}
+.bds-about .nv-menu{display:none;position:absolute;top:100%;left:0;min-width:180px;background:#fff;border:1px solid #E7EBF3;border-radius:8px;box-shadow:0 12px 24px rgba(19,33,68,.12);padding:6px;z-index:60}
+.bds-about .nv-dd:hover .nv-menu,.bds-about .nv-dd:focus-within .nv-menu{display:block}
+.bds-about .nv-menu a{display:block;padding:8px 12px;border-radius:6px;font-size:15px;color:#565B66;white-space:nowrap}
+.bds-about .nv-menu a:hover{background:var(--bg-soft);color:var(--navy)}
+.bds-about .hd-login{margin-left:12px;background:#21448E;color:#fff!important;font-weight:600;font-size:16px;padding:8px 18px;border-radius:8px;white-space:nowrap}
+.bds-about .hd-login:hover{opacity:.9}
+.bds-about .hd-toggle{position:absolute;opacity:0;pointer-events:none}
+.bds-about .hd-burger{display:none;width:40px;height:40px;border-radius:8px;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.bds-about .hd-burger span{display:block;width:22px;height:2px;background:#1A202C;border-radius:2px;transition:.2s}
+@media (max-width:1100px){
+  .bds-about .hd-in{padding:0 16px 0 20px}
+  .bds-about .hd-burger{display:flex}
+  .bds-about .hd-nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 16px;border-bottom:1px solid #E7EBF3;box-shadow:0 12px 24px rgba(19,33,68,.1);max-height:calc(100vh - 64px);overflow:auto}
+  .bds-about .hd-toggle:checked ~ .hd-nav{display:flex}
+  .bds-about .hd-toggle:checked + .hd-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .bds-about .hd-toggle:checked + .hd-burger span:nth-child(2){opacity:0}
+  .bds-about .hd-toggle:checked + .hd-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .bds-about .nv-link{padding:12px 6px;border-bottom:1px solid #F0F2F6;border-radius:0}
+  .bds-about .nv-menu{display:block;position:static;box-shadow:none;border:none;padding:0 0 6px 14px;min-width:0}
+  .bds-about .nv-menu a{padding:8px 6px}
+  .bds-about .nv-dd-btn{display:flex}
+  .bds-about .nv-dd-btn svg{display:none}
+  .bds-about .hd-login{margin:14px 0 0;text-align:center}
+  .bds-about .site-hd .hd-in{position:relative}
+}
+
 @media (max-width:900px){
   .bds-about .speakers{grid-template-columns:repeat(2,1fr)}
   .bds-about .series,.bds-about .pillars{grid-template-columns:1fr}
@@ -157,21 +196,43 @@
   .bds-about .founders{grid-template-columns:1fr}
   .bds-about .speakers{grid-template-columns:1fr 1fr;gap:14px}
   .bds-about .sp{padding:18px 12px}
-  .bds-about .sp p{display:none}
+  .bds-about .sp p{display:block;visibility:hidden;height:0;margin:0;overflow:hidden}
   .bds-about .sec-title{font-size:24px}
+  .bds-about .cta .btns{flex-direction:column;align-items:center;gap:12px}
+  .bds-about .cta .btn{width:100%;max-width:280px;text-align:center}
+  .bds-about .tags{flex-wrap:nowrap;gap:5px}
+  .bds-about .tag{font-size:11.5px;padding:2px 7px;white-space:nowrap}
+  .bds-about .filters{flex-wrap:nowrap;gap:6px}
+  .bds-about .filters button{font-size:13.5px;padding:6px 10px;white-space:nowrap}
+}
+@media (max-width:360px){
+  .bds-about .tag{font-size:10.5px;padding:2px 5px}
+  .bds-about .filters button{font-size:12.5px;padding:5px 8px}
 }
 </style>
 
 <div class="bds-about">
 
+  <!-- 頂部導覽列（同首頁） -->
+  <header class="site-hd">
+    <div class="hd-in">
+      <a class="hd-logo" href="https://bds.fu-notes.com/" aria-label="回到 BDS 首頁"><img src="https://s.teachifycdn.com/image/width=400,quality=90,format=webp/school/logo/a0285805-c7b3-48c3-bd43-24c2909be4e2/9c048f8f-d7d1-4091-9ea6-aa921655102a.png" alt="BDS"></a>
+      <input type="checkbox" id="hd-toggle" class="hd-toggle" aria-hidden="true">
+      <label for="hd-toggle" class="hd-burger" aria-label="開啟選單"><span></span><span></span><span></span></label>
+      <nav class="hd-nav">
+        <a class="nv-link on" href="http://about-bds.fu-notes.com/">關於我們</a><a class="nv-link" href="https://bds.fu-notes.com/courses">所有課程</a><a class="nv-link" href="https://bdsterminal.fu-notes.com/">BDS 論壇</a><div class="nv-dd"><span class="nv-link nv-dd-btn" tabindex="0">課程<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12.53 16.28a.75.75 0 0 1-1.06 0l-7.5-7.5a.75.75 0 0 1 1.06-1.06L12 14.69l6.97-6.97a.75.75 0 1 1 1.06 1.06l-7.5 7.5Z"/></svg></span><div class="nv-menu"><a href="https://bds.fu-notes.com/categories/workshop">工作坊</a><a href="https://bds.fu-notes.com/categories/firesidechats">爐邊對談</a><a href="https://bds.fu-notes.com/categories/bookclub">讀書會</a><a href="https://bds.fu-notes.com/categories/job">職場升級三部曲</a><a href="https://bds.fu-notes.com/categories/industry">線上產業講座</a><a href="https://bds.fu-notes.com/categories/novice">業務新手村講座</a></div></div><a class="nv-link" href="https://bds.fu-notes.com/events">活動</a><a class="nv-link" href="https://bds.fu-notes.com/posts">文章</a><a class="nv-link" href="https://bds.fu-notes.com/digital-downloads">資源</a><a class="nv-link" href="https://fu-notes.com/bd-widget/b2b_sales_roles.html">職涯地圖</a><a class="nv-link" href="https://fu-notes.com/bd-widget/bd_career_matrix.html">職涯矩陣</a><a class="nv-link" href="https://bds.fu-notes.com/plans">會員方案</a><a class="nv-link" href="https://bds.fu-notes.com/faq">常見問答</a>
+        <a class="hd-login" href="https://bds.fu-notes.com/login">登入</a>
+      </nav>
+    </div>
+  </header>
+
   <!-- Hero -->
   <section class="hero">
     <div class="wrap">
       <div class="hero-text">
-      <div class="crumb">首頁 / 關於 BDS</div>
       <h1>關於 BDS</h1>
       <p class="slogan">業務不是超人，卻有超能力</p>
-      <p class="lead">專屬於業務、商務開發工作者的同溫層。從一個匿名 LINE 群組開始，兩年來我們一起聊產業、拆案子、讀好書，也一起喝了不少酒。</p>
+      <p class="lead">專屬於業務、商務開發工作者的同溫層。從一個匿名 LINE 群組開始，兩年來我們一起聊產業、談案子、讀好書，也一起創造很多回憶。</p>
       </div>
     </div>
   </section>
@@ -182,7 +243,8 @@
       <div>
         <span class="eyebrow" style="text-align:left">WHO WE ARE</span>
         <h2>做業務最孤單的時刻，<br>往往是沒人聽得懂你在苦什麼</h2>
-        <p>客戶臨時砍單、報價被比到見骨、內部流程卡三關，這些事跟家人朋友講，大概只會換來一句「那你換工作啊」。BDS 想做的，就是讓懂的人聚在一起。</p>
+        <p>客戶臨時砍單、報價被比到見骨、內部流程卡三關，這些事跟家人朋友講，大概只會換來一句「那你換工作啊」。</p>
+        <p>BDS 想做的，就是讓懂的人聚在一起。</p>
         <p>BDS 是一個經過篩選才能加入的匿名 LINE 社群，成員來自半導體、系統廠、SaaS、醫材、工業電腦等不同產業，職位橫跨 Sales、BD、Account Manager、PM。我們希望在這裡建立一個多元、優質，而且說真話的交流學習環境。</p>
         <p class="quote">一起把「網路連結」變成「真實連結」。</p>
         <a class="join-link" href="https://forms.gle/CV8x62Fxokmim93J8" target="_blank" rel="noopener noreferrer">還沒加入社群？填寫申請表單 ›</a>
@@ -412,6 +474,20 @@
       <p class="sec-sub">謝謝每一位願意把自己的實戰經驗攤開來講的前輩</p>
       <div class="speakers">
 
+        <div class="sp founder-sp">
+          <img src="https://s.teachifycdn.com/image/width=256,quality=80,format=webp/lecturer/avatar/a7f9d778-c8d6-4ae7-9980-a0d8bb51a977/45bda74d-c09f-4855-895c-0d30a07dbc66.jpg" alt="Angela" loading="lazy">
+          <h4><a href="https://bds.fu-notes.com/courses/fs003" target="_blank" rel="noopener noreferrer">Angela</a></h4><div class="title">共同創辦人<br>科技業醫療 BD</div>
+          <p>RD 起家的國際市場 BD，10 多年海外業務經驗、足跡遍布 17 國，1:1 求職諮詢超過 80 位。</p>
+          <div class="session"><b>主講</b>｜爐邊對談 <a href="https://bds.fu-notes.com/courses/fs003" target="_blank" rel="noopener noreferrer">Vol.3</a>、<a href="https://bds.fu-notes.com/courses/fs004" target="_blank" rel="noopener noreferrer">4</a>、<a href="https://bds.fu-notes.com/courses/fs005" target="_blank" rel="noopener noreferrer">5</a>、<a href="https://bds.fu-notes.com/courses/fs007" target="_blank" rel="noopener noreferrer">7</a>、<a href="https://bds.fu-notes.com/courses/fs008" target="_blank" rel="noopener noreferrer">8</a>、<a href="https://bds.fu-notes.com/courses/a002" target="_blank" rel="noopener noreferrer">產業交流 Vol.04 醫療器材</a>、<a href="https://bds.fu-notes.com/courses/a001" target="_blank" rel="noopener noreferrer">醫材產業新手村</a>、<a href="https://bds.fu-notes.com/events/ws001" target="_blank" rel="noopener noreferrer">BD 成交實戰工作坊</a>、<a href="https://bds.fu-notes.com/events/ws002" target="_blank" rel="noopener noreferrer">Sales Dashboard 工作坊</a>、<a href="https://bds.fu-notes.com/courses/4" target="_blank" rel="noopener noreferrer">秒錄取的面試提問策略</a>、<a href="https://bds.fu-notes.com/categories/bookclub" target="_blank" rel="noopener noreferrer">線上讀書會</a></div>
+        </div>
+
+        <div class="sp founder-sp">
+          <img src="https://s.teachifycdn.com/image/width=256,quality=80,format=webp/lecturer/avatar/1e94c41f-349d-4002-8c9d-b4d24ac47060/eb026844-a372-418c-abc1-11f59230e2d2.jpg" alt="Phyllis" loading="lazy">
+          <h4><a href="https://bds.fu-notes.com/courses/p002" target="_blank" rel="noopener noreferrer">Phyllis</a></h4><div class="title">共同創辦人<br>科技硬體國外業務</div>
+          <p>國外業務 7 年實戰經驗，跨足電子零組件、液冷、系統廠，近三年面談後錄取率 100%。</p>
+          <div class="session"><b>主講</b>｜<a href="https://bds.fu-notes.com/courses/p002" target="_blank" rel="noopener noreferrer">產業交流 Vol.01 水冷散熱</a>、<a href="https://bds.fu-notes.com/courses/odmpc" target="_blank" rel="noopener noreferrer">產業交流 Vol.08 ODM 系統廠</a>、<a href="https://bds.fu-notes.com/courses/p001" target="_blank" rel="noopener noreferrer">硬體業務新手村</a>、<a href="https://bds.fu-notes.com/courses/4" target="_blank" rel="noopener noreferrer">秒錄取的面試提問策略</a></div>
+        </div>
+
         <div class="sp">
           <img src="https://s.teachifycdn.com/image/width=256,quality=80,format=webp/lecturer/avatar/8a13a10a-889f-4549-a05d-9a86bb75c57e/5a78f570-c104-4923-8d45-1115512fb78e.jpg" alt="Peter" loading="lazy">
           <h4><a href="https://bds.fu-notes.com/events/zynkrxbds" target="_blank" rel="noopener noreferrer">Peter</a></h4><div class="title">彼得的外商隨筆</div>
@@ -421,7 +497,7 @@
 
         <div class="sp">
           <img src="https://s.teachifycdn.com/image/width=256,quality=80,format=webp/lecturer/avatar/d531a4c7-17db-4ff7-b7ad-4c318e5afaa7/157ee85b-fe53-4c7c-8c4c-a2868a357fa1.PNG" alt="Roy" loading="lazy">
-          <h4><a href="https://bds.fu-notes.com/events/ws001" target="_blank" rel="noopener noreferrer">Roy</a></h4><div class="title">跨國資安代理商 通路業務開發</div>
+          <h4><a href="https://bds.fu-notes.com/events/ws001" target="_blank" rel="noopener noreferrer">Roy</a></h4><div class="title">跨國資安代理商<br>通路業務開發</div>
           <p>近 8 年 B2B 業務資歷，歷經半導體與 AI 影像產業，曾與全球前三大筆電與顯示器品牌合作推動量產。</p>
           <div class="session"><b>主講</b>｜<a href="https://bds.fu-notes.com/events/ws001" target="_blank" rel="noopener noreferrer">BD 成交實戰工作坊</a>、<a href="https://bds.fu-notes.com/events/vibecoding01" target="_blank" rel="noopener noreferrer">Vibe Coding 分享</a>、<a href="https://bds.fu-notes.com/events/ws002" target="_blank" rel="noopener noreferrer">Sales Dashboard 工作坊</a></div>
         </div>
@@ -449,14 +525,14 @@
 
         <div class="sp">
           <img src="https://s.teachifycdn.com/image/width=256,quality=80,format=webp/lecturer/avatar/29aebd25-35df-450d-afe0-b205a1723c42/3e61df8a-ffb0-4b2d-89d7-000e488fe16e.jpg" alt="River" loading="lazy">
-          <h4><a href="https://bds.fu-notes.com/courses/r001" target="_blank" rel="noopener noreferrer">River</a></h4><div class="title">美商半導體代理商 BD Manager</div>
+          <h4><a href="https://bds.fu-notes.com/courses/r001" target="_blank" rel="noopener noreferrer">River</a></h4><div class="title">美商半導體代理商<br>BD Manager</div>
           <p>負責台灣 Tier 1 品牌大廠，橫跨 AI Server、消費性、網通及 IoT，具 NVIDIA、Marvell、ST 等原廠整合經驗。</p>
           <div class="session"><b>主講</b>｜<a href="https://bds.fu-notes.com/courses/r001" target="_blank" rel="noopener noreferrer">產業交流 Vol.07 半導體晶片代理商</a></div>
         </div>
 
         <div class="sp">
           <img src="https://s.teachifycdn.com/image/width=256,quality=80,format=webp/lecturer/avatar/9c56f90c-aef9-4e78-bc23-01481058571a/c00b2877-a4bb-4817-ba4c-073024fe0432.png" alt="查理" loading="lazy">
-          <h4><a href="https://bds.fu-notes.com/courses/c001" target="_blank" rel="noopener noreferrer">查理</a></h4><div class="title">美商廣告科技業 Account Manager</div>
+          <h4><a href="https://bds.fu-notes.com/courses/c001" target="_blank" rel="noopener noreferrer">查理</a></h4><div class="title">美商廣告科技業<br>Account Manager</div>
           <p>6 年以上 B2B 業務經驗，待過上海、香港，從 BDR、AE 做到 AM，經營《查理職涯隨身筆記》。</p>
           <div class="session"><b>主講</b>｜<a href="https://bds.fu-notes.com/courses/c001" target="_blank" rel="noopener noreferrer">產業交流 Vol.06 SaaS 網路科技業</a></div>
         </div>
@@ -479,19 +555,19 @@
           <img src="https://s.teachifycdn.com/image/width=256,quality=80,format=webp/lecturer/avatar/72e4b243-d106-40aa-bca5-f658ddc03c04/b19e5835-bc3d-4c79-a2fb-714b1db8c13a.jpeg" alt="Lynda" loading="lazy">
           <h4><a href="https://bds.fu-notes.com/courses/l001" target="_blank" rel="noopener noreferrer">Lynda</a></h4><div class="title">B2B 雲端 SaaS 業務主管</div>
           <p>7 年 SaaS 業務，前職續約率 95% 以上；現職從 0 到 1 打造 AI 健康軟體商模，締造單筆 75 萬成交。</p>
-          <div class="session"><b>主持</b>｜<a href="https://bds.fu-notes.com/courses/l001" target="_blank" rel="noopener noreferrer">《影響力是你的超能力》</a><a href="https://bds.fu-notes.com/courses/book0715" target="_blank" rel="noopener noreferrer">《主角模式》</a><a href="https://bds.fu-notes.com/courses/book1118" target="_blank" rel="noopener noreferrer">《一週工作四小時》</a>讀書會</div>
+          <div class="session"><b>主持</b>｜<a href="https://bds.fu-notes.com/courses/l001" target="_blank" rel="noopener noreferrer">《影響力是你的超能力》</a>、<a href="https://bds.fu-notes.com/courses/book0715" target="_blank" rel="noopener noreferrer">《主角模式》</a>、<a href="https://bds.fu-notes.com/courses/book1118" target="_blank" rel="noopener noreferrer">《一週工作四小時》</a>讀書會</div>
         </div>
 
         <div class="sp">
           <img src="https://s.teachifycdn.com/image/width=256,quality=80,format=webp/lecturer/avatar/434bf2d3-449a-47da-a4f7-4b0f07820525/a95392bb-d67d-4af5-8cb9-369c53b6a36e.jpg" alt="艾薩克教練" loading="lazy">
-          <h4><a href="https://bds.fu-notes.com/courses/i001" target="_blank" rel="noopener noreferrer">艾薩克教練</a></h4><div class="title">科技獵頭主管｜ICF PCC 認證教練</div>
+          <h4><a href="https://bds.fu-notes.com/courses/i001" target="_blank" rel="noopener noreferrer">艾薩克教練</a></h4><div class="title">科技獵頭主管<br>ICF PCC 認證教練</div>
           <p>近 20 年科技獵頭主管經驗，持有 4 張國際職涯教練證照，專注談薪、履歷品牌與一對一求職諮詢。</p>
           <div class="session"><b>主講</b>｜<a href="https://bds.fu-notes.com/courses/i001" target="_blank" rel="noopener noreferrer">爐邊對談 Vol.2 一站式破解業務求職難題</a></div>
         </div>
 
         <div class="sp">
           <img src="https://s.teachifycdn.com/image/width=256,quality=80,format=webp/lecturer/avatar/0334e18d-ae4a-4420-b4cc-e6bec135c34c/26dc9070-004f-48cd-ac4e-79df04574622.png" alt="Michael" loading="lazy">
-          <h4><a href="https://bds.fu-notes.com/courses/m001" target="_blank" rel="noopener noreferrer">Michael</a></h4><div class="title">Acorn Academy 創辦人｜TEDx 講者</div>
+          <h4><a href="https://bds.fu-notes.com/courses/m001" target="_blank" rel="noopener noreferrer">Michael</a></h4><div class="title">Acorn Academy 創辦人<br>TEDx 講者</div>
           <p>前 Google 策略客戶經理，英文溝通導師，陪伴超過 110 位職場人士與企業團隊提升簡報表達。</p>
           <div class="session"><b>主講</b>｜<a href="https://bds.fu-notes.com/courses/m001" target="_blank" rel="noopener noreferrer">爐邊對談 Vol.1 業務表達及提案關鍵</a></div>
         </div>
@@ -518,7 +594,7 @@
   <section class="cta">
     <div class="wrap">
       <h2>下一場，換你來認識我們</h2>
-      <p>還沒加入 BDS 社群的朋友，先填寫申請表單，通過審核後就會收到 LINE 社群邀請。<br>已經是成員了？看看最近的活動或會員方案。</p>
+      <p>還沒加入 BDS 社群的朋友，先填寫申請表單，通過審核後就會郵件發出社群邀請。<br><br>已經是成員了？看看最近的活動或會員方案。</p>
       <div class="btns">
         <a class="btn join" href="https://forms.gle/CV8x62Fxokmim93J8" target="_blank" rel="noopener noreferrer">申請加入社群</a>
         <a class="btn ghost" href="https://bds.fu-notes.com/events" target="_blank" rel="noopener noreferrer">查看近期活動</a>
